@@ -80,3 +80,15 @@ Ardından tarayıcıda **http://localhost:8000** adresi açılır.
 | `veri/` | Eğitim (80) ve test (17) görüntüleri |
 | `modeller/` | Eğitilmiş MobileNetV2 modeli |
 | `sonuclar/` | Grafikler ve karışıklık matrisleri |
+
+
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/94797942-9c10-4dad-bd6e-5f4c5093af74" />
+
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/73c3b632-5986-499c-b88b-38c36428d22c" />
+
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/70d53e08-9fa9-41da-bc65-e150e79af5bd" />
+
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/c662a76f-4f94-4ded-88ab-36fe8820517b" />
+
+
+
