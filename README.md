@@ -27,20 +27,23 @@ Görüntü İşleme dersi projesi.
 MobileNetV2 her fotoğrafı 8 anıttan birine atamak zorundadır; anıt içermeyen bir fotoğrafı da en çok benzediği anıta atar. Bu sorunu çözmek için:
 
 1. Her fotoğrafın 1280 boyutlu özellik vektörü (Global Average Pooling çıktısı) çıkarılır.
-2. Her anıtın eğitim fotoğraflarının ortalama özellik vektörü (anıt merkezi) hesaplanır.
-3. Yeni fotoğrafın en yakın anıt merkezine kosinüs benzerliği ölçülür.
-4. Benzerlik **0.63** eşiğinin altındaysa fotoğrafta tanınan bir anıt olmadığı kabul edilir.
+2. Yeni fotoğrafın vektörü, 80 eğitim fotoğrafının vektörleriyle karşılaştırılır ve en yakın komşuya kosinüs benzerliği ölçülür.
+3. Benzerlik **0.58** eşiğinin altındaysa fotoğrafta tanınan bir anıt olmadığı kabul edilir.
 
-| Grup | Kosinüs benzerliği |
-|---|---|
-| Anıt fotoğrafları (test seti, 17) | en düşük 0.644, ortalama 0.729 |
-| Anıt içermeyen fotoğraflar (5) | en yüksek 0.615, ortalama ~0.49 |
-| Kolezyum (listede olmayan anıt) | 0.739 |
+İki yöntem denenmiştir:
 
-![Açık küme analizi](sonuclar/acik_kume_analizi.png)
+| Yöntem | Anıtların en düşüğü (test seti) | Anıt olmayanların en yükseği* | Aradaki boşluk |
+|---|---|---|---|
+| Ortalama (anıt merkezi) | 0.644 | 0.615 | 0.029 |
+| **En yakın komşu** | **0.602** | **0.556** | **0.046** |
+
+\* Kolezyum hariç (ortalama yönteminde 0.739, en yakın komşuda 0.669).
+
+Ortalama yöntemi, havadan ve gece çekilmiş bir Anıtkabir fotoğrafını reddettiği için en yakın komşu yöntemi seçilmiştir.
+
+![Açık küme analizi](sonuclar/acik_kume_analizi_knn.png)
 
 **Sınırlılık:** Yöntem anıt içermeyen fotoğrafları (insan, sokak, iç mekân) ayırt edebilmektedir; ancak listede olmayan ve bir anıtımıza benzeyen yapılar (ör. Kolezyum → Celsus Kütüphanesi) eşiği geçebilmektedir. Eşik az sayıda örnekle belirlendiği için daha fazla örnekle yeniden ayarlanması önerilir.
-
 ## Anıtlar
 
 Anıtkabir · Ayasofya · Celsus Kütüphanesi · Galata Kulesi · Kız Kulesi · Nemrut Dağı · Sultanahmet Camii · Sümela Manastırı

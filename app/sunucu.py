@@ -19,7 +19,7 @@ MODEL_YOLU = KOK / "modeller" / "anit_mobilenetv2.keras"
 BOYUT = (224, 224)
 ORB_ESIGI = 10
 GUVEN_ESIGI = 0.5
-BENZERLIK_ESIGI = 0.63
+BENZERLIK_ESIGI = 0.58
 SAHTE = os.environ.get("ANIT_SAHTE") == "1"
 
 ANITLAR = json.loads((APP / "anitlar.json").read_text(encoding="utf-8"))
@@ -60,7 +60,7 @@ for sinif in SINIFLAR:
 print(f"{len(referanslar)} ORB referansı yüklendi")
 
 model = None
-merkezler = None
+egitim_vektorleri = None
 if not SAHTE:
     import tensorflow as tf
     yuklu = tf.keras.models.load_model(MODEL_YOLU)
@@ -73,14 +73,9 @@ if not SAHTE:
         v, _ = model.predict(x, verbose=0)
         return v / np.linalg.norm(v, axis=1, keepdims=True)
 
-    merkezler = []
-    for sinif in SINIFLAR:
-        rgb = [cv2.cvtColor(oku(y), cv2.COLOR_BGR2RGB)
-               for y in sorted((VERI / "egitim" / sinif).glob("*.jpg"))]
-        m = ozellik_cikar(rgb).mean(axis=0)
-        merkezler.append(m / np.linalg.norm(m))
-    merkezler = np.stack(merkezler)
-    print("Anıt merkezleri hesaplandı")
+    egitim_yollari = sorted((VERI / "egitim").rglob("*.jpg"))
+    egitim_vektorleri = ozellik_cikar([cv2.cvtColor(oku(y), cv2.COLOR_BGR2RGB) for y in egitim_yollari])
+    print(f"{len(egitim_vektorleri)} eğitim görüntüsünün özellik vektörü hesaplandı")
 
 
 def eslestir(kp1, des1, kp2, des2, oran=0.75):
@@ -137,7 +132,7 @@ def derin_tani(bgr):
         v, p = model.predict(x, verbose=0)
         v = v[0] / np.linalg.norm(v[0])
         p = p[0]
-        benzerlik = float((merkezler @ v).max())
+        benzerlik = float((egitim_vektorleri @ v).max())
     sira = np.argsort(p)[::-1]
     olasiliklar = [{"sinif": SINIFLAR[i], "ad": ANITLAR[SINIFLAR[i]]["ad"], "oran": float(p[i])}
                    for i in sira[:3]]
