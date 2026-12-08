@@ -81,14 +81,15 @@ Ardından tarayıcıda **http://localhost:8000** adresi açılır.
 | `modeller/` | Eğitilmiş MobileNetV2 modeli |
 | `sonuclar/` | Grafikler ve karışıklık matrisleri |
 
+<img width="1513" height="703" alt="image" src="https://github.com/user-attachments/assets/a2f99c63-926f-4ff4-9e0d-698e3bd54af6" />
 
-<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/94797942-9c10-4dad-bd6e-5f4c5093af74" />
 
-<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/73c3b632-5986-499c-b88b-38c36428d22c" />
+<img width="1511" height="726" alt="image" src="https://github.com/user-attachments/assets/94522cee-d788-4373-95a0-4768c3380bf1" />
 
-<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/70d53e08-9fa9-41da-bc65-e150e79af5bd" />
 
-<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/c662a76f-4f94-4ded-88ab-36fe8820517b" />
+<img width="1515" height="722" alt="image" src="https://github.com/user-attachments/assets/c32ca7e8-6bd0-4b82-a0c2-61324270f911" />
+
+<img width="1498" height="722" alt="image" src="https://github.com/user-attachments/assets/041f12c0-d778-4cff-b03d-1ca2364705bd" />
 
 
 
