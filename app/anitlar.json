@@ -1,0 +1,283 @@
+{
+  "anitkabir": {
+    "ad": "Anıtkabir",
+    "sehir": "Ankara",
+    "yer": "Anıttepe, Çankaya, Ankara",
+    "donem": "1944–1953",
+    "koordinat": [39.9250, 32.8369],
+    "ozet": "Türkiye Cumhuriyeti'nin kurucusu Mustafa Kemal Atatürk'ün anıt mezarı. Ankara'nın Anıttepe semtinde, şehre hâkim bir tepe üzerinde yer alır.",
+    "bilgiler": [
+      {"etiket": "Yapım", "deger": "1944–1953"},
+      {"etiket": "Mimarlar", "deger": "Emin Onat, Orhan Arda"},
+      {"etiket": "Bölümler", "deger": "Aslanlı Yol, Tören Meydanı, Şeref Holü"},
+      {"etiket": "Kule sayısı", "deger": "10"}
+    ],
+    "genel": [
+      "Anıtkabir, Atatürk'ün 10 Kasım 1938'deki vefatının ardından onun için yapılan anıt mezardır. Proje, uluslararası bir yarışma sonucunda seçilmiş ve yaklaşık dokuz yılda tamamlanmıştır.",
+      "Yapı yalnızca bir mezar değil; Barış Parkı, Aslanlı Yol, Tören Meydanı, Şeref Holü ve Atatürk ve Kurtuluş Savaşı Müzesi'nden oluşan geniş bir anıt alanıdır. Her yıl milyonlarca kişi tarafından ziyaret edilir."
+    ],
+    "ilginc": "Aslanlı Yol'un iki yanında 24 aslan heykeli bulunur. Aslanlar, Hitit sanatından esinlenilerek barış içinde güç sembolü olarak oturur biçimde tasarlanmıştır.",
+    "tarihce": [
+      {"yil": "1938", "baslik": "Atatürk'ün vefatı", "metin": "Atatürk'ün naaşı, anıt mezar tamamlanana kadar Ankara Etnografya Müzesi'nde geçici kabre konuldu."},
+      {"yil": "1941–1942", "baslik": "Proje yarışması", "metin": "Açılan uluslararası yarışmada Emin Onat ve Orhan Arda'nın projesi birinci seçildi."},
+      {"yil": "1944", "baslik": "Temel atma", "metin": "Anıtkabir'in temeli 9 Ekim 1944'te atıldı ve inşaat aşamalar hâlinde sürdü."},
+      {"yil": "1953", "baslik": "Naaşın nakli", "metin": "10 Kasım 1953'te düzenlenen törenle Atatürk'ün naaşı Anıtkabir'e nakledildi."},
+      {"yil": "1973", "baslik": "İsmet İnönü", "metin": "İkinci Cumhurbaşkanı İsmet İnönü'nün kabri de Tören Meydanı'nın karşısına yerleştirildi."}
+    ],
+    "mimari": {
+      "metin": "Anıtkabir, Türkiye'de 1940'larda etkili olan İkinci Ulusal Mimarlık döneminin en önemli örneklerindendir. Yalın, anıtsal ve simetrik bir düzene sahiptir; Anadolu uygarlıklarından, özellikle Hitit sanatından izler taşır.",
+      "ozellikler": [
+        {"baslik": "Aslanlı Yol", "metin": "Yaklaşık 260 metre uzunluğundaki yol, ziyaretçiyi anıta yürüyerek hazırlayan törensel bir giriştir."},
+        {"baslik": "Tören Meydanı", "metin": "Taş döşemeli geniş meydan, resmî törenlerin yapıldığı alandır ve binlerce kişiyi alabilir."},
+        {"baslik": "Şeref Holü", "metin": "Sütunlarla çevrili ana yapıda Atatürk'ün sembolik lahdi bulunur; asıl mezar odası bunun altındadır."},
+        {"baslik": "Kuleler", "metin": "Alanın çevresindeki 10 kule, Hürriyet, İstiklal ve Cumhuriyet gibi kavramlara adanmıştır."}
+      ]
+    }
+  },
+  "ayasofya": {
+    "ad": "Ayasofya",
+    "sehir": "İstanbul",
+    "yer": "Sultanahmet, Fatih, İstanbul",
+    "donem": "532–537",
+    "koordinat": [41.0086, 28.9802],
+    "ozet": "Bizans İmparatoru I. Justinianus döneminde inşa edilen ve dev kubbesiyle mimarlık tarihinin dönüm noktalarından biri kabul edilen yapı.",
+    "bilgiler": [
+      {"etiket": "Yapım", "deger": "532–537"},
+      {"etiket": "Mimarlar", "deger": "Anthemios ve İsidoros"},
+      {"etiket": "Kubbe çapı", "deger": "Yaklaşık 31 m"},
+      {"etiket": "Minare", "deger": "4"}
+    ],
+    "genel": [
+      "Ayasofya, bugünkü hâliyle 537 yılında tamamlanmış ve yaklaşık bin yıl boyunca dünyanın en büyük kapalı mekânlarından biri olmuştur. Aynı yerdeki üçüncü yapıdır; önceki iki kilise yangın ve isyanlarda yıkılmıştır.",
+      "Tarihi boyunca kilise, cami ve müze olarak kullanılmıştır. Bizans mozaikleri ile Osmanlı hat levhaları ve mihrabının aynı mekânda bulunması, yapıyı iki medeniyetin ortak mirası hâline getirir."
+    ],
+    "ilginc": "Kubbe, kare bir planın üzerine pandantif adı verilen üçgen geçiş öğeleriyle oturtulmuştur. Bu teknik, sonraki yüzyıllarda pek çok kubbeli yapıya örnek olmuştur.",
+    "tarihce": [
+      {"yil": "360", "baslik": "İlk kilise", "metin": "Aynı yerde inşa edilen ilk bazilika ibadete açıldı; 404 yılında bir yangında yandı."},
+      {"yil": "415", "baslik": "İkinci kilise", "metin": "II. Theodosius döneminde yeniden yapılan kilise, 532 Nika İsyanı sırasında yıkıldı."},
+      {"yil": "537", "baslik": "Bugünkü yapı", "metin": "I. Justinianus'un emriyle beş yılda tamamlanan yapı ibadete açıldı."},
+      {"yil": "558–562", "baslik": "Kubbenin yenilenmesi", "metin": "Depremde çöken ilk kubbenin yerine daha yüksek ve sağlam bir kubbe yapıldı."},
+      {"yil": "1453", "baslik": "Camiye dönüşüm", "metin": "İstanbul'un fethinin ardından yapı camiye dönüştürüldü, zamanla minareler eklendi."},
+      {"yil": "1935", "baslik": "Müze", "metin": "Cumhuriyet döneminde müze olarak ziyarete açıldı."},
+      {"yil": "2020", "baslik": "Yeniden cami", "metin": "Yapı yeniden camiye dönüştürüldü; ziyaretçilere açık olmaya devam ediyor."}
+    ],
+    "mimari": {
+      "metin": "Ayasofya, bazilika planı ile merkezî kubbeli planı birleştiren bir yapıdır. Ana kubbe, iki yandaki yarım kubbelerle desteklenerek geniş ve kesintisiz bir iç mekân oluşturur. Kubbenin tabanındaki pencere dizisi, kubbenin havada asılı duruyormuş gibi görünmesini sağlar.",
+      "ozellikler": [
+        {"baslik": "Ana kubbe", "metin": "Yaklaşık 31 metre çapındaki kubbe, yerden 55 metreyi aşan yüksekliğe ulaşır."},
+        {"baslik": "Mozaikler", "metin": "Altın zeminli Bizans mozaikleri, dönemin sanatını yansıtan en değerli örnekler arasındadır."},
+        {"baslik": "Minareler", "metin": "Dört minare Osmanlı döneminde farklı zamanlarda eklenmiştir."},
+        {"baslik": "Payandalar", "metin": "Dış cephedeki büyük destek duvarları, yapıyı depremlere karşı güçlendirmek için sonradan eklenmiştir."}
+      ]
+    }
+  },
+  "celsus": {
+    "ad": "Celsus Kütüphanesi",
+    "sehir": "İzmir",
+    "yer": "Efes Antik Kenti, Selçuk, İzmir",
+    "donem": "MS 2. yüzyıl",
+    "koordinat": [37.9393, 27.3408],
+    "ozet": "Roma döneminde Efes'te inşa edilen, antik dünyanın en büyük kütüphanelerinden biri. İki katlı görkemli ön cephesi Efes'in simgesidir.",
+    "bilgiler": [
+      {"etiket": "Yapım", "deger": "MS 2. yüzyıl başı"},
+      {"etiket": "Yaptıran", "deger": "Tiberius Julius Aquila"},
+      {"etiket": "Kapasite", "deger": "Binlerce parşömen rulosu"},
+      {"etiket": "UNESCO", "deger": "Efes, 2015"}
+    ],
+    "genel": [
+      "Kütüphane, Roma'nın Asya eyaleti valisi Tiberius Julius Celsus Polemaeanus'un anısına oğlu tarafından yaptırılmıştır. Hem bir kütüphane hem de Celsus için bir anıt mezardır.",
+      "Bugün gördüğümüz ön cephe, 20. yüzyılda arkeologlar tarafından orijinal parçalar kullanılarak yeniden ayağa kaldırılmıştır. Efes ören yerinin en çok fotoğraflanan yapısıdır."
+    ],
+    "ilginc": "Celsus'un lahdi, kütüphanenin altındaki mezar odasında bulunur. Bir Roma şehrinde, şehir içine gömülmek çok nadir verilen bir onurdu.",
+    "tarihce": [
+      {"yil": "MS 110'lar", "baslik": "İnşaat", "metin": "Celsus'un ölümünün ardından oğlu Aquila kütüphanenin yapımını başlattı."},
+      {"yil": "MS 2. yüzyıl", "baslik": "Kütüphane açılıyor", "metin": "Yapı tamamlanarak Efes'in en önemli kültür merkezlerinden biri oldu."},
+      {"yil": "3. yüzyıl", "baslik": "Tahribat", "metin": "Bir deprem ve ardından çıkan yangın sonucunda iç kısım büyük ölçüde yok oldu, ön cephe ayakta kaldı."},
+      {"yil": "1970–1978", "baslik": "Yeniden ayağa kaldırma", "metin": "Avusturya Arkeoloji Enstitüsü, ön cepheyi bulunan orijinal parçalarla anastilosis yöntemiyle yeniden kurdu."},
+      {"yil": "2015", "baslik": "UNESCO", "metin": "Efes Antik Kenti, UNESCO Dünya Mirası Listesi'ne alındı."}
+    ],
+    "mimari": {
+      "metin": "Kütüphanenin iki katlı ön cephesi, sütunlar, alınlıklar ve nişlerle zengin biçimde süslenmiştir. Dar bir alana sığdırılan cephede, ortadaki sütunların kenardakilerden biraz daha büyük yapılmasıyla yapının olduğundan daha geniş görünmesi sağlanmıştır.",
+      "ozellikler": [
+        {"baslik": "Dört erdem heykeli", "metin": "Cephedeki nişlerde Bilgelik, Erdem, Düşünce ve Bilgi'yi simgeleyen kadın heykelleri yer alır; orijinalleri Viyana'dadır."},
+        {"baslik": "Çift duvar", "metin": "Parşömenleri nemden korumak için iç ve dış duvarlar arasında bir hava boşluğu bırakılmıştır."},
+        {"baslik": "Mezar odası", "metin": "Zemin altındaki odada Celsus'un mermer lahdi bulunur."},
+        {"baslik": "Optik düzenleme", "metin": "Sütun boyutlarındaki ince farklar, cepheyi görsel olarak daha anıtsal kılar."}
+      ]
+    }
+  },
+  "galata_kulesi": {
+    "ad": "Galata Kulesi",
+    "sehir": "İstanbul",
+    "yer": "Bereketzade, Beyoğlu, İstanbul",
+    "donem": "1348",
+    "koordinat": [41.0256, 28.9741],
+    "ozet": "Cenevizliler tarafından inşa edilen ve yüzyıllardır İstanbul silüetinin en tanınan simgelerinden biri olan taş kule.",
+    "bilgiler": [
+      {"etiket": "Yapım", "deger": "1348"},
+      {"etiket": "Yaptıran", "deger": "Cenevizliler"},
+      {"etiket": "Yükseklik", "deger": "Yaklaşık 63 m"},
+      {"etiket": "Bugün", "deger": "Müze ve seyir terası"}
+    ],
+    "genel": [
+      "Galata Kulesi, Cenevizlilerin Galata'yı çevreleyen surlarının en yüksek noktası olarak inşa edilmiştir. Osmanlı döneminde gözetleme, zindan ve yangın kulesi gibi farklı amaçlarla kullanılmıştır.",
+      "Bugün müze olarak hizmet veren kulenin seyir terasından Haliç, Boğaz ve Tarihi Yarımada'yı kuşbakışı görmek mümkündür."
+    ],
+    "ilginc": "Evliya Çelebi'nin anlattığına göre 17. yüzyılda Hezarfen Ahmed Çelebi, kendi yaptığı kanatlarla bu kuleden atlayarak Üsküdar'a kadar uçmuştur.",
+    "tarihce": [
+      {"yil": "1348", "baslik": "Ceneviz kulesi", "metin": "Cenevizliler kuleyi 'Christea Turris' (İsa Kulesi) adıyla surların parçası olarak inşa etti."},
+      {"yil": "1453", "baslik": "Osmanlı dönemi", "metin": "İstanbul'un fethinin ardından kule Osmanlıların eline geçti."},
+      {"yil": "17. yüzyıl", "baslik": "Hezarfen efsanesi", "metin": "Hezarfen Ahmed Çelebi'nin kuleden uçtuğu rivayeti bu döneme aittir."},
+      {"yil": "18.–19. yüzyıl", "baslik": "Yangın kulesi", "metin": "Şehirdeki yangınları erken fark etmek için gözetleme kulesi olarak kullanıldı; yangınlardan sonra birkaç kez onarıldı."},
+      {"yil": "2020", "baslik": "Müze", "metin": "Kapsamlı restorasyonun ardından müze olarak yeniden ziyarete açıldı."}
+    ],
+    "mimari": {
+      "metin": "Kule, kalın taş duvarlı silindirik bir gövde ve konik bir külahtan oluşur. Ortaçağ Avrupa kulelerini andıran sade yapısı, üst kattaki pencereli galeri ve seyir terasıyla tamamlanır.",
+      "ozellikler": [
+        {"baslik": "Silindirik gövde", "metin": "Kalın taş duvarlar, kulenin yüzyıllar boyunca depremlere dayanmasını sağlamıştır."},
+        {"baslik": "Konik külah", "metin": "Bugünkü sivri külah, sonraki onarımlarla kuleye kazandırılmıştır."},
+        {"baslik": "Seyir terası", "metin": "Kulenin çevresini saran balkon, şehrin 360 derecelik manzarasını sunar."},
+        {"baslik": "Sur bağlantısı", "metin": "Kule, bir zamanlar Galata'yı çevreleyen Ceneviz surlarının en önemli noktasıydı."}
+      ]
+    }
+  },
+  "kiz_kulesi": {
+    "ad": "Kız Kulesi",
+    "sehir": "İstanbul",
+    "yer": "Salacak açıkları, Üsküdar, İstanbul",
+    "donem": "Bizans dönemi",
+    "koordinat": [41.0211, 29.0041],
+    "ozet": "Boğaz'ın girişinde, Üsküdar açıklarındaki küçük bir adacık üzerinde yer alan ve efsaneleriyle ünlü kule.",
+    "bilgiler": [
+      {"etiket": "İlk kule", "deger": "12. yüzyıl (Bizans)"},
+      {"etiket": "Kullanım", "deger": "Gözetleme kulesi, deniz feneri"},
+      {"etiket": "Son restorasyon", "deger": "2021–2023"},
+      {"etiket": "Bugün", "deger": "Müze"}
+    ],
+    "genel": [
+      "Kız Kulesi'nin bulunduğu adacık, antik çağlardan beri Boğaz'dan geçen gemileri gözetlemek için kullanılmıştır. Bugünkü yapı, yüzyıllar içinde yapılan pek çok onarım ve yeniden inşanın sonucudur.",
+      "Kule; gözetleme kulesi, deniz feneri ve bir dönem karantina alanı olarak kullanılmıştır. 2023'teki restorasyonun ardından müze olarak ziyaretçilere açılmıştır."
+    ],
+    "ilginc": "En bilinen efsaneye göre bir kahin, padişahın kızının yılan sokması sonucu öleceğini söyler. Padişah kızını korumak için bu kuleyi yaptırır, ancak bir üzüm sepetinden çıkan yılan kehaneti gerçekleştirir.",
+    "tarihce": [
+      {"yil": "1110", "baslik": "Bizans kulesi", "metin": "Bizans İmparatoru I. Aleksios Komnenos döneminde adacığa bir gözetleme kulesi yapıldı."},
+      {"yil": "Osmanlı dönemi", "baslik": "Gözetleme ve fener", "metin": "Kule, Osmanlı döneminde de Boğaz'ı gözetlemek ve gemilere yol göstermek için kullanıldı."},
+      {"yil": "1763", "baslik": "Yeniden yapım", "metin": "Bir yangında zarar gören kule, taştan yeniden inşa edildi."},
+      {"yil": "1832", "baslik": "II. Mahmud onarımı", "metin": "Sultan II. Mahmud döneminde kapsamlı bir onarım geçirdi."},
+      {"yil": "2023", "baslik": "Müze", "metin": "2021'de başlayan restorasyonun ardından müze olarak yeniden açıldı."}
+    ],
+    "mimari": {
+      "metin": "Kule, adacığın üzerindeki taş platformun ortasında yükselen çok katlı bir yapıdır. En üstteki fener bölümü ve kubbesiyle, deniz feneri işlevini yansıtan karakteristik bir silüete sahiptir.",
+      "ozellikler": [
+        {"baslik": "Adacık", "metin": "Kule, kıyıdan yaklaşık 200 metre açıktaki küçük bir kayalık üzerine kurulmuştur."},
+        {"baslik": "Fener", "metin": "Kulenin tepesindeki fener, geceleri Boğaz'a giren gemilere yol gösterir."},
+        {"baslik": "Kubbe", "metin": "2023 restorasyonunda kulenin üst bölümü ve kubbesi yeniden ele alınmıştır."},
+        {"baslik": "Bayrak direği", "metin": "Kulenin tepesindeki bayrak, İstanbul silüetinin bilinen detaylarından biridir."}
+      ]
+    }
+  },
+  "nemrut": {
+    "ad": "Nemrut Dağı",
+    "sehir": "Adıyaman",
+    "yer": "Kâhta, Adıyaman",
+    "donem": "MÖ 1. yüzyıl",
+    "koordinat": [37.9805, 38.7406],
+    "ozet": "Kommagene Kralı I. Antiokhos'un dağın zirvesine yaptırdığı tümülüs ve dev tanrı heykelleriyle ünlü antik kutsal alan.",
+    "bilgiler": [
+      {"etiket": "Dönem", "deger": "MÖ 1. yüzyıl"},
+      {"etiket": "Yaptıran", "deger": "I. Antiokhos"},
+      {"etiket": "Rakım", "deger": "Yaklaşık 2.150 m"},
+      {"etiket": "UNESCO", "deger": "1987"}
+    ],
+    "genel": [
+      "Nemrut Dağı'nın zirvesindeki yapay tepe (tümülüs), Kommagene Krallığı'nın hükümdarı I. Antiokhos'un mezarı olarak kabul edilir. Tümülüsün çevresindeki teraslarda dev heykeller yer alır.",
+      "Heykeller, Pers ve Yunan kültürlerinin bir arada yorumlandığı eşsiz bir sanat anlayışını yansıtır. Gün doğumu ve gün batımında ziyaret edilmesiyle ünlüdür."
+    ],
+    "ilginc": "Heykellerin başları zamanla depremler nedeniyle gövdelerden düşmüştür. Bugün başlar, gövdelerin önünde yerde dizili olarak durur.",
+    "tarihce": [
+      {"yil": "MÖ 1. yüzyıl", "baslik": "Kutsal alan", "metin": "Kommagene Kralı I. Antiokhos, kendisi için zirveye bir tümülüs ve kutsal alan yaptırdı."},
+      {"yil": "1881", "baslik": "Keşif", "metin": "Alman mühendis Karl Sester, yol çalışmaları sırasında heykelleri Batı dünyasına tanıttı."},
+      {"yil": "1883", "baslik": "İlk kazı", "metin": "Osman Hamdi Bey ve Osgan Efendi alanda ilk bilimsel incelemeleri yaptı."},
+      {"yil": "1953", "baslik": "Kapsamlı araştırma", "metin": "Arkeolog Theresa Goell'ün başlattığı kazılar uzun yıllar sürdü."},
+      {"yil": "1987", "baslik": "UNESCO", "metin": "Nemrut Dağı, UNESCO Dünya Mirası Listesi'ne alındı."}
+    ],
+    "mimari": {
+      "metin": "Alanın merkezinde kırma taşlardan oluşan büyük bir tümülüs bulunur. Doğu ve batı teraslarında, tahtlarında oturan tanrılar ve kral heykelleri sıralanır; bu heykellerin yanında kabartmalı steller yer alır.",
+      "ozellikler": [
+        {"baslik": "Tümülüs", "metin": "Kırma taşların üst üste yığılmasıyla oluşturulmuş yaklaşık 50 metre yüksekliğinde yapay tepe."},
+        {"baslik": "Dev heykeller", "metin": "Zeus, Apollon, Herakles, Kommagene tanrıçası ve Antiokhos'u temsil eden oturan heykeller."},
+        {"baslik": "Teraslar", "metin": "Doğu ve batı terasları, gün doğumu ve gün batımına göre konumlandırılmıştır."},
+        {"baslik": "Aslan horoskobu", "metin": "Batı terasındaki aslan kabartması, bilinen en eski horoskop tasvirlerinden biri olarak kabul edilir."}
+      ]
+    }
+  },
+  "sultanahmet": {
+    "ad": "Sultanahmet Camii",
+    "sehir": "İstanbul",
+    "yer": "Sultanahmet, Fatih, İstanbul",
+    "donem": "1609–1617",
+    "koordinat": [41.0054, 28.9768],
+    "ozet": "Sultan I. Ahmed'in yaptırdığı, altı minaresi ve iç mekânındaki mavi çinileriyle 'Mavi Cami' olarak da bilinen camii.",
+    "bilgiler": [
+      {"etiket": "Yapım", "deger": "1609–1617"},
+      {"etiket": "Mimar", "deger": "Sedefkâr Mehmed Ağa"},
+      {"etiket": "Minare", "deger": "6"},
+      {"etiket": "Çini", "deger": "20 binden fazla İznik çinisi"}
+    ],
+    "genel": [
+      "Sultanahmet Camii, klasik Osmanlı mimarisinin son büyük eserlerinden biridir. Ayasofya'nın tam karşısında, eski Bizans Hipodromu'nun yanında yer alır.",
+      "Cami; medrese, darüşşifa, türbe ve arastadan oluşan bir külliyenin parçasıdır. Hem ibadet yeri olarak kullanılır hem de İstanbul'un en çok ziyaret edilen yapılarından biridir."
+    ],
+    "ilginc": "Altı minareli olması döneminde dikkat çekmiştir. Rivayete göre padişah 'altın minare' istemiş, mimar bunu 'altı minare' olarak anlamıştır.",
+    "tarihce": [
+      {"yil": "1609", "baslik": "İnşaatın başlaması", "metin": "Sultan I. Ahmed'in emriyle Mimar Sedefkâr Mehmed Ağa camiin yapımına başladı."},
+      {"yil": "1617", "baslik": "Açılış", "metin": "Cami tamamlanarak ibadete açıldı. Aynı yıl I. Ahmed hayatını kaybetti ve külliyedeki türbesine defnedildi."},
+      {"yil": "19. yüzyıl", "baslik": "Onarımlar", "metin": "Depremler ve yangınlardan etkilenen yapı farklı dönemlerde onarıldı."},
+      {"yil": "2018–2023", "baslik": "Kapsamlı restorasyon", "metin": "Uzun süren restorasyonun ardından cami 2023'te yeniden tamamen açıldı."}
+    ],
+    "mimari": {
+      "metin": "Cami, merkezi bir ana kubbenin dört yarım kubbe ve küçük kubbelerle desteklendiği, kademeli yükselen bir kütle düzenine sahiptir. İç mekân, dört büyük fil ayağı üzerinde yükselir ve yüzlerce pencereden giren ışıkla aydınlanır.",
+      "ozellikler": [
+        {"baslik": "Altı minare", "metin": "Döneminde altı minareli tek camilerden biriydi."},
+        {"baslik": "İznik çinileri", "metin": "İç duvarları kaplayan mavi tonlu çiniler, camiye 'Mavi Cami' adını kazandırmıştır."},
+        {"baslik": "Kademeli kubbeler", "metin": "Kubbe ve yarım kubbelerin basamaklı dizilişi, dışarıdan bakıldığında piramit benzeri bir silüet oluşturur."},
+        {"baslik": "Fil ayakları", "metin": "Ana kubbeyi taşıyan dört kalın ayak, iç mekânın en belirgin taşıyıcı öğeleridir."}
+      ]
+    }
+  },
+  "sumela": {
+    "ad": "Sümela Manastırı",
+    "sehir": "Trabzon",
+    "yer": "Altındere Vadisi, Maçka, Trabzon",
+    "donem": "4. yüzyıl",
+    "koordinat": [40.6903, 39.6583],
+    "ozet": "Karadağ'ın sarp yamacına adeta yapıştırılmış gibi kurulan, Altındere Vadisi'ne hâkim Rum Ortodoks manastırı.",
+    "bilgiler": [
+      {"etiket": "Kuruluş", "deger": "4. yüzyıl (rivayete göre)"},
+      {"etiket": "Rakım", "deger": "Yaklaşık 1.200 m"},
+      {"etiket": "Öne çıkan", "deger": "Kaya kilisesi ve freskler"},
+      {"etiket": "Çevre", "deger": "Altındere Vadisi Milli Parkı"}
+    ],
+    "genel": [
+      "Rivayete göre manastır, 4. yüzyılda Atina'dan gelen iki keşiş tarafından bir mağara içinde kurulmuştur. Yüzyıllar içinde genişleyerek kayalığa yaslanan çok katlı bir yapı topluluğuna dönüşmüştür.",
+      "Manastır, sarp kayalık üzerindeki konumu ve çevresindeki ormanlarla Karadeniz'in en etkileyici tarihi yapılarından biridir. Kaya kilisesinin iç ve dış duvarları renkli fresklerle kaplıdır."
+    ],
+    "ilginc": "Manastıra ulaşmak için ormanın içinden yükselen dik bir patikayı tırmanmak gerekir. Yapı vadiden bakıldığında kayalığın içine gömülmüş gibi görünür.",
+    "tarihce": [
+      {"yil": "386 (rivayet)", "baslik": "Kuruluş", "metin": "Keşişler Barnabas ve Sophronios'un manastırı kurduğu kabul edilir."},
+      {"yil": "13.–14. yüzyıl", "baslik": "Trabzon İmparatorluğu", "metin": "Manastır, Trabzon İmparatorluğu döneminde büyük önem kazandı ve genişletildi."},
+      {"yil": "Osmanlı dönemi", "baslik": "Ayrıcalıklar", "metin": "Osmanlı padişahları manastırın haklarını tanıyan fermanlar verdi."},
+      {"yil": "1923", "baslik": "Terk edilme", "metin": "Nüfus mübadelesinin ardından manastır terk edildi."},
+      {"yil": "2015–2019", "baslik": "Restorasyon", "metin": "Kaya düşmesi riskine karşı yapılan çalışmalar sırasında ziyarete kapatıldı, ardından kademeli olarak yeniden açıldı."}
+    ],
+    "mimari": {
+      "metin": "Manastır, bir kaya kilisesi etrafında gelişmiş; keşiş hücreleri, mutfak, kütüphane, misafirhane ve su kemeri gibi bölümlerle kayalığa yaslanan çok katlı bir yapı topluluğu hâline gelmiştir.",
+      "ozellikler": [
+        {"baslik": "Kaya kilisesi", "metin": "Manastırın çekirdeğini oluşturan mağara kilisesi, freskleriyle en önemli bölümdür."},
+        {"baslik": "Freskler", "metin": "Kilisenin duvarlarında İncil'den sahneleri anlatan renkli freskler bulunur."},
+        {"baslik": "Su kemeri", "metin": "Manastıra su taşıyan kemerin kalıntıları bugün de görülebilir."},
+        {"baslik": "Konum", "metin": "Vadiye hâkim sarp kayalık, manastırı hem korunaklı hem de etkileyici kılar."}
+      ]
+    }
+  }
+}

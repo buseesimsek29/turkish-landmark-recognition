@@ -1,0 +1,806 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anıt Rehberi · Tarihi Anıt Tanıma</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --zemin:#F4F0E8; --kart:#FFFFFF; --murekkep:#1B1A17; --ikincil:#5E5A52; --soluk:#8A8378;
+  --cizgi:#E3DCCF; --vurgu:#0E5A61; --vurgu-koyu:#0A4146; --vurgu-acik:#E1EEEE;
+  --uyari:#A8461F; --uyari-acik:#F6E4DA; --koyu:#1B1A17;
+  --golge:0 1px 2px rgba(27,26,23,.04),0 8px 24px rgba(27,26,23,.06);
+  --serif:"DM Serif Display",Georgia,serif; --sans:Inter,system-ui,-apple-system,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--zemin);color:var(--murekkep);font-family:var(--sans);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:var(--vurgu)}
+.kap{max-width:1200px;margin:0 auto;padding:0 24px}
+.gizli{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+.ust{position:sticky;top:0;z-index:20;background:rgba(244,240,232,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--cizgi)}
+.ust .kap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
+.logo{display:flex;align-items:center;gap:12px;background:none;border:0;padding:0;text-align:left}
+.logo-isaret{width:38px;height:38px;border-radius:10px;background:var(--vurgu);display:grid;place-items:center;color:#fff}
+.logo b{font-family:var(--serif);font-weight:400;font-size:22px;display:block;line-height:1.1}
+.logo small{font-size:12px;color:var(--ikincil)}
+.adimlar{display:flex;align-items:center;gap:8px;font-size:14px}
+.adim{display:flex;align-items:center;gap:8px;color:var(--soluk);font-weight:500}
+.adim i{font-style:normal;width:26px;height:26px;border-radius:50%;border:1.5px solid currentColor;display:grid;place-items:center;font-size:13px;font-weight:600}
+.adim.aktif{color:var(--murekkep)}
+.adim.aktif i{background:var(--murekkep);border-color:var(--murekkep);color:#fff}
+.adim.bitti{color:var(--vurgu)}
+.adim-cizgi{width:32px;height:1.5px;background:var(--cizgi)}
+
+.ust-baslik{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--vurgu);margin:0 0 12px}
+h1,h2,h3{margin:0;font-weight:400}
+.serif{font-family:var(--serif)}
+.kart{background:var(--kart);border:1px solid var(--cizgi);border-radius:20px;box-shadow:var(--golge)}
+.dugme{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 22px;border-radius:12px;border:0;font-weight:600;font-size:15px;text-decoration:none;transition:background .15s,transform .15s,box-shadow .15s}
+.dugme:focus-visible,.sekme:focus-visible,.anit-kart:focus-visible,.secenek:focus-visible{outline:3px solid #7FB3B8;outline-offset:2px}
+.dugme-ana{background:var(--vurgu);color:#fff}
+.dugme-ana:hover{background:var(--vurgu-koyu)}
+.dugme-ana:disabled{background:#B9C9C9;cursor:not-allowed}
+.dugme-cizgi{background:transparent;border:1.5px solid var(--murekkep);color:var(--murekkep)}
+.dugme-cizgi:hover{background:var(--murekkep);color:#fff}
+.dugme-sade{background:transparent;color:var(--murekkep);padding:0 12px}
+.dugme-sade:hover{background:rgba(27,26,23,.06)}
+.rozet{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;font-size:13px;font-weight:600}
+.rozet-iyi{background:var(--vurgu-acik);color:var(--vurgu)}
+.rozet-uyari{background:var(--uyari-acik);color:var(--uyari)}
+.rozet-notr{background:#ECE6DA;color:var(--ikincil)}
+
+.giris-hero{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:center;padding:64px 0 56px}
+.giris-hero h1{font-family:var(--serif);font-size:64px;line-height:1.02;letter-spacing:-.01em;margin-bottom:20px}
+.giris-hero h1 em{font-style:italic;color:var(--vurgu)}
+.giris-hero p.alt{font-size:18px;color:var(--ikincil);max-width:520px;margin:0 0 32px}
+.istatistik{display:flex;gap:36px;flex-wrap:wrap}
+.istatistik div b{display:block;font-family:var(--serif);font-weight:400;font-size:34px;line-height:1}
+.istatistik div span{font-size:13px;color:var(--ikincil)}
+
+.yukle-kart{padding:20px}
+.segment{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;background:#EFEAE0;border-radius:14px;margin-bottom:16px}
+.segment button{border:0;background:transparent;min-height:44px;border-radius:10px;font-weight:600;font-size:14px;display:flex;align-items:center;justify-content:center;gap:8px;color:var(--ikincil)}
+.segment button[aria-selected="true"]{background:#fff;color:var(--murekkep);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.birak{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;aspect-ratio:4/3;border:2px dashed #CFC6B6;border-radius:16px;background:#FAF8F3;cursor:pointer;transition:border-color .15s,background .15s;padding:24px}
+.birak:hover,.birak.ustunde{border-color:var(--vurgu);background:#F2F7F6}
+.birak .ikon{width:64px;height:64px;border-radius:50%;background:var(--vurgu-acik);color:var(--vurgu);display:grid;place-items:center;margin-bottom:6px}
+.birak b{font-size:16px}
+.birak span{font-size:14px;color:var(--ikincil)}
+.onizleme{position:relative;aspect-ratio:4/3;border-radius:16px;overflow:hidden;background:#1B1A17}
+.onizleme img,.onizleme video{width:100%;height:100%;object-fit:cover}
+.onizleme .kaldir{position:absolute;top:12px;right:12px;width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.92);display:grid;place-items:center}
+.cek-dugme{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);width:68px;height:68px;border-radius:50%;border:4px solid #fff;background:rgba(255,255,255,.25);display:grid;place-items:center}
+.cek-dugme::after{content:"";width:50px;height:50px;border-radius:50%;background:#fff}
+.kamera-hata{aspect-ratio:4/3;border-radius:16px;background:#FAF8F3;border:1px solid var(--cizgi);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;gap:8px;color:var(--ikincil)}
+.yukle-alt{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+.yukle-alt .dugme{width:100%;min-height:54px;font-size:16px}
+.gizlilik{display:flex;align-items:center;justify-content:center;gap:6px;font-size:13px;color:var(--ikincil)}
+
+.bolum{padding:56px 0}
+.bolum-baslik{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:28px;flex-wrap:wrap}
+.bolum-baslik h2{font-family:var(--serif);font-size:40px;line-height:1.1}
+.bolum-baslik p{margin:0;color:var(--ikincil);max-width:420px}
+.nasil{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.nasil .kart{padding:28px}
+.nasil .no{font-family:var(--serif);font-size:44px;color:var(--vurgu);line-height:1;margin-bottom:16px}
+.nasil h3{font-size:18px;font-weight:600;margin-bottom:8px}
+.nasil p{margin:0;color:var(--ikincil);font-size:15px}
+
+.anit-izgara{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.anit-kart{border:1px solid var(--cizgi);background:var(--kart);border-radius:18px;overflow:hidden;padding:0;text-align:left;transition:transform .2s,box-shadow .2s}
+.anit-kart:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(27,26,23,.12)}
+.anit-kart .foto{aspect-ratio:4/3;background:#DCD5C8;overflow:hidden}
+.anit-kart .foto img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.anit-kart:hover .foto img{transform:scale(1.04)}
+.anit-kart .yazi{padding:14px 16px 16px}
+.anit-kart b{display:block;font-weight:600;font-size:16px}
+.anit-kart span{font-size:13px;color:var(--ikincil)}
+
+.yukleniyor{position:fixed;inset:0;z-index:50;background:rgba(244,240,232,.94);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;text-align:center}
+.halka{width:72px;height:72px;border-radius:50%;border:4px solid var(--vurgu-acik);border-top-color:var(--vurgu);animation:don 1s linear infinite}
+@keyframes don{to{transform:rotate(360deg)}}
+.yukleniyor h2{font-family:var(--serif);font-size:32px}
+.yuk-adimlar{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:10px;text-align:left}
+.yuk-adimlar li{display:flex;align-items:center;gap:10px;color:var(--soluk);font-size:15px;transition:color .3s}
+.yuk-adimlar li.aktif{color:var(--murekkep);font-weight:500}
+.yuk-adimlar li.bitti{color:var(--vurgu)}
+.yuk-adimlar li i{width:20px;height:20px;border-radius:50%;border:2px solid currentColor;flex-shrink:0}
+.yuk-adimlar li.bitti i{background:currentColor}
+
+.sonuc-ust{padding:24px 0 8px}
+.detay-hero{display:grid;grid-template-columns:1fr 1.1fr;gap:48px;align-items:start;padding:16px 0 40px}
+.detay-foto{position:relative;border-radius:24px;overflow:hidden;background:#DCD5C8;aspect-ratio:4/5;box-shadow:var(--golge)}
+.detay-foto img{width:100%;height:100%;object-fit:cover}
+.detay-foto figcaption{position:absolute;left:16px;bottom:16px;padding:6px 12px;border-radius:8px;background:rgba(27,26,23,.72);color:#fff;font-size:13px;font-weight:500}
+.detay-bilgi{display:flex;flex-direction:column;gap:20px;padding-top:8px}
+.detay-bilgi .yer{display:flex;align-items:center;gap:8px;color:var(--ikincil);font-size:15px}
+.detay-bilgi h1{font-family:var(--serif);font-size:60px;line-height:1.02}
+.detay-bilgi .ozet{font-size:18px;color:#36332E;margin:0}
+.olgular{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.olgu{padding:14px 16px;border-radius:14px;background:var(--kart);border:1px solid var(--cizgi)}
+.olgu span{display:block;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--ikincil);margin-bottom:2px}
+.olgu b{font-weight:600;font-size:16px}
+.eylemler{display:flex;gap:12px;flex-wrap:wrap}
+.emin-degil{padding:18px;border-radius:16px;background:var(--uyari-acik);border:1px solid #EBC9B6}
+.emin-degil p{margin:0 0 12px;color:#6E2E14;font-size:15px}
+.secenekler{display:flex;gap:8px;flex-wrap:wrap}
+.secenek{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:10px;border:1.5px solid #D9B39F;background:#fff;font-weight:600;font-size:14px}
+.secenek[aria-pressed="true"]{background:var(--uyari);border-color:var(--uyari);color:#fff}
+.secenek small{font-weight:500;opacity:.8}
+
+.sekmeler{display:flex;gap:4px;border-bottom:1px solid var(--cizgi);overflow-x:auto;position:sticky;top:68px;background:var(--zemin);z-index:10}
+.sekme{border:0;background:none;padding:16px 18px;font-weight:600;font-size:15px;color:var(--ikincil);border-bottom:2.5px solid transparent;margin-bottom:-1px;white-space:nowrap}
+.sekme[aria-selected="true"]{color:var(--murekkep);border-bottom-color:var(--vurgu)}
+.panel{padding:40px 0 72px}
+.panel-genel{display:grid;grid-template-columns:1.5fr 1fr;gap:40px;align-items:start}
+.panel-genel p{font-size:17px;color:#36332E;margin:0 0 18px}
+.biliyor{padding:28px;border-radius:20px;background:var(--koyu);color:#F4F0E8}
+.biliyor .ust-baslik{color:#9ED0D3}
+.biliyor p{margin:0;font-size:17px;line-height:1.6;color:#EDE7DC}
+.konum{margin-top:20px;padding:20px;display:flex;align-items:center;gap:16px}
+.konum .ikon{width:48px;height:48px;border-radius:12px;background:var(--vurgu-acik);color:var(--vurgu);display:grid;place-items:center;flex-shrink:0}
+.konum b{display:block}
+.konum span{font-size:14px;color:var(--ikincil)}
+
+.zaman{position:relative;max-width:760px;padding-left:36px}
+.zaman::before{content:"";position:absolute;left:8px;top:8px;bottom:8px;width:2px;background:var(--cizgi)}
+.zaman-oge{position:relative;padding-bottom:32px}
+.zaman-oge::before{content:"";position:absolute;left:-34px;top:8px;width:14px;height:14px;border-radius:50%;background:var(--zemin);border:3px solid var(--vurgu)}
+.zaman-oge .yil{font-family:var(--serif);font-size:26px;color:var(--vurgu);line-height:1.2}
+.zaman-oge h3{font-size:18px;font-weight:600;margin:4px 0 6px}
+.zaman-oge p{margin:0;color:#36332E}
+
+.mimari-giris{font-size:18px;color:#36332E;max-width:820px;margin:0 0 32px}
+.ozellikler{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.ozellik{padding:24px;display:flex;gap:16px}
+.ozellik .no{font-family:var(--serif);font-size:30px;color:var(--vurgu);line-height:1;min-width:36px}
+.ozellik h3{font-size:17px;font-weight:600;margin-bottom:6px}
+.ozellik p{margin:0;color:var(--ikincil);font-size:15px}
+
+.analiz{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
+.analiz .kart{padding:28px;display:flex;flex-direction:column;gap:18px}
+.analiz h3{font-family:var(--serif);font-size:28px}
+.yontem-ust{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.cubuk{display:flex;flex-direction:column;gap:6px}
+.cubuk-ust{display:flex;justify-content:space-between;font-size:15px}
+.cubuk-iz{height:12px;border-radius:6px;background:#EFEAE0;overflow:hidden}
+.cubuk-dolu{height:100%;border-radius:6px;background:#7FAFB3;transition:width .8s ease}
+.cubuk.ilk .cubuk-dolu{background:var(--vurgu)}
+.cubuk.ilk .cubuk-ust{font-weight:600}
+.sure{font-size:13px;color:var(--ikincil);display:flex;align-items:center;gap:6px}
+.metre{position:relative;height:12px;border-radius:6px;background:#EFEAE0}
+.metre-dolu{height:100%;border-radius:6px;background:var(--uyari);transition:width .8s ease}
+.metre-dolu.iyi{background:var(--vurgu)}
+.metre-esik{position:absolute;top:-6px;bottom:-6px;width:2px;background:var(--murekkep)}
+.metre-etiket{display:flex;justify-content:space-between;font-size:13px;color:var(--ikincil);margin-top:6px}
+.eslesme{border-radius:12px;overflow:hidden;border:1px solid var(--cizgi);background:#111}
+.aciklama{grid-column:1/-1;padding:24px 28px;background:#EFEAE0;border-radius:20px;display:flex;gap:16px}
+.aciklama p{margin:0;color:#36332E;font-size:15px}
+.aciklama b{color:var(--murekkep)}
+
+.alt{border-top:1px solid var(--cizgi);padding:28px 0;color:var(--ikincil);font-size:14px}
+.alt .kap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+.bildirim{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:60;background:var(--murekkep);color:#fff;padding:14px 20px;border-radius:12px;font-size:15px;box-shadow:0 10px 30px rgba(0,0,0,.2)}
+
+@media (max-width:960px){
+  .giris-hero,.detay-hero,.panel-genel,.analiz{grid-template-columns:1fr}
+  .giris-hero{gap:32px;padding-top:40px}
+  .giris-hero h1{font-size:46px}
+  .detay-bilgi h1{font-size:44px}
+  .anit-izgara{grid-template-columns:repeat(2,1fr)}
+  .nasil,.ozellikler{grid-template-columns:1fr}
+  .detay-foto{aspect-ratio:4/3}
+  .adim span{display:none}
+}
+@media (max-width:520px){
+  .kap{padding:0 16px}
+  .olgular{grid-template-columns:1fr}
+  .logo small{display:none}
+}
+</style>
+</head>
+<body>
+
+<header class="ust">
+  <div class="kap">
+    <button class="logo" type="button" id="logo" aria-label="Ana sayfaya dön">
+      <span class="logo-isaret" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 9l9-5 9 5"/><path d="M4 9h16"/><path d="M6 9v9M10 9v9M14 9v9M18 9v9"/><path d="M3 21h18M4 18h16"/></svg>
+      </span>
+      <span><b>Anıt Rehberi</b><small>Görüntü İşleme Projesi</small></span>
+    </button>
+    <nav class="adimlar" aria-label="Adımlar">
+      <div class="adim aktif" id="adim1"><i>1</i><span>Fotoğraf</span></div>
+      <div class="adim-cizgi" aria-hidden="true"></div>
+      <div class="adim" id="adim2"><i>2</i><span>Anıt detayı</span></div>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section id="sayfa-giris">
+  <div class="kap">
+    <div class="giris-hero">
+      <div>
+        <p class="ust-baslik">Tarihi anıt tanıma sistemi</p>
+        <h1>Hangi anıtın <em>önündesin?</em></h1>
+        <p class="alt">Bir fotoğraf yükle ya da kamerayla çek. Derin öğrenme ve klasik görüntü işleme yöntemleri anıtı tanısın, sen de hikâyesini keşfet.</p>
+        <div class="istatistik">
+          <div><b>8</b><span>tarihi anıt</span></div>
+          <div><b>2</b><span>tanıma yöntemi</span></div>
+          <div><b>%88</b><span>test doğruluğu</span></div>
+        </div>
+      </div>
+
+      <div class="kart yukle-kart">
+        <div class="segment" role="tablist" aria-label="Fotoğraf kaynağı">
+          <button type="button" role="tab" id="mod-yukle" aria-selected="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v4h16v-4"/></svg>Fotoğraf yükle</button>
+          <button type="button" role="tab" id="mod-kamera" aria-selected="false">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Kamerayla çek</button>
+        </div>
+
+        <label class="birak" id="birak" for="dosya">
+          <span class="ikon" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg></span>
+          <b>Fotoğrafı buraya sürükle</b>
+          <span>ya da <u>bilgisayarından seç</u> · JPG, PNG, WEBP</span>
+        </label>
+        <input type="file" id="dosya" accept="image/jpeg,image/png,image/webp" class="sr">
+
+        <div class="onizleme gizli" id="kamera-alan">
+          <video id="video" autoplay playsinline muted></video>
+          <button type="button" class="cek-dugme" id="cek" aria-label="Fotoğraf çek"></button>
+        </div>
+        <div class="kamera-hata gizli" id="kamera-hata">
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><path d="M3 3l18 18"/></svg>
+          <b style="color:var(--murekkep)">Kameraya erişilemedi</b>
+          <span>Tarayıcının kamera iznini kontrol et ya da fotoğraf yükle.</span>
+        </div>
+
+        <div class="onizleme gizli" id="onizleme">
+          <img id="onizleme-img" alt="Seçilen fotoğraf">
+          <button type="button" class="kaldir" id="kaldir" aria-label="Fotoğrafı kaldır">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1B1A17" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+          </button>
+        </div>
+
+        <div class="yukle-alt">
+          <button type="button" class="dugme dugme-ana" id="tani" disabled>
+            Anıtı tanı
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </button>
+          <span class="gizlilik">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>
+            Fotoğrafın yalnızca bu bilgisayarda işlenir
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="bolum" style="background:#EFEAE0">
+    <div class="kap">
+      <div class="bolum-baslik">
+        <h2>Nasıl çalışır?</h2>
+        <p>Fotoğrafın iki farklı yöntemle analiz edilir ve sonuçlar yan yana karşılaştırılır.</p>
+      </div>
+      <div class="nasil">
+        <div class="kart"><div class="no">01</div><h3>Fotoğrafı ver</h3><p>Anıtın bir fotoğrafını yükle ya da bilgisayarının kamerasıyla anlık bir kare çek.</p></div>
+        <div class="kart"><div class="no">02</div><h3>İki yöntemle analiz</h3><p>MobileNetV2 derin öğrenme modeli ve ORB anahtar nokta eşleme yöntemi fotoğrafı ayrı ayrı inceler.</p></div>
+        <div class="kart"><div class="no">03</div><h3>Hikâyesini keşfet</h3><p>Anıtın tarihçesini, mimarisini ve tanıma sonuçlarının ayrıntılı analizini incele.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="bolum">
+    <div class="kap">
+      <div class="bolum-baslik">
+        <h2>Tanıyabildiğimiz anıtlar</h2>
+        <p>Fotoğrafın yoksa bir anıta tıklayarak doğrudan detaylarını keşfedebilirsin.</p>
+      </div>
+      <div class="anit-izgara" id="anit-izgara"></div>
+    </div>
+  </div>
+</section>
+
+<section id="sayfa-sonuc" class="gizli">
+  <div class="kap">
+    <div class="sonuc-ust">
+      <button type="button" class="dugme dugme-sade" id="geri">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+        Yeni fotoğraf
+      </button>
+    </div>
+
+    <div class="detay-hero">
+      <figure class="detay-foto" style="margin:0">
+        <img id="d-foto" alt="">
+        <figcaption id="d-foto-not">Senin fotoğrafın</figcaption>
+      </figure>
+
+      <div class="detay-bilgi gizli" id="d-yok">
+        <div><span class="rozet rozet-uyari">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+          Anıt bulunamadı</span></div>
+        <h1>Bu fotoğrafta tanıdığım bir anıt yok</h1>
+        <p class="ozet" id="d-yok-metin"></p>
+        <div class="kart" style="padding:20px;display:flex;flex-direction:column;gap:12px">
+          <b style="font-size:15px">Şunları dene</b>
+          <span style="display:flex;gap:10px;align-items:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0E5A61" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Anıtın tamamı kadrajda görünsün</span>
+          <span style="display:flex;gap:10px;align-items:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0E5A61" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Anıtı ön planda, iyi ışıkta çek</span>
+          <span style="display:flex;gap:10px;align-items:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0E5A61" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Tanıyabildiğim 8 anıttan birinin fotoğrafını kullan</span>
+        </div>
+        <div class="eylemler">
+          <button type="button" class="dugme dugme-ana" id="d-yok-yeni">Yeni fotoğraf dene</button>
+          <button type="button" class="dugme dugme-cizgi" id="d-yok-analiz">Analizi gör</button>
+        </div>
+      </div>
+
+      <div class="detay-bilgi" id="d-normal">
+        <div><span class="rozet" id="d-rozet"></span></div>
+        <div>
+          <div class="yer">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.5-7-12a7 7 0 0114 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>
+            <span id="d-yer"></span>
+          </div>
+          <h1 id="d-ad"></h1>
+        </div>
+        <p class="ozet" id="d-ozet"></p>
+        <div class="emin-degil gizli" id="d-emin-degil">
+          <p id="d-emin-metin"></p>
+          <div class="secenekler" id="d-secenekler"></div>
+        </div>
+        <div class="olgular" id="d-olgular"></div>
+        <div class="eylemler">
+          <button type="button" class="dugme dugme-ana" id="d-sesli">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M17 9a4 4 0 010 6"/></svg>
+            <span>Sesli dinle</span>
+          </button>
+          <a class="dugme dugme-cizgi" id="d-harita" target="_blank" rel="noopener">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg>
+            Haritada aç
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="sekmeler" role="tablist" aria-label="Anıt bilgileri">
+      <button type="button" class="sekme" role="tab" data-panel="genel" aria-selected="true">Genel Bakış</button>
+      <button type="button" class="sekme" role="tab" data-panel="tarihce" aria-selected="false">Tarihçe</button>
+      <button type="button" class="sekme" role="tab" data-panel="mimari" aria-selected="false">Mimari</button>
+      <button type="button" class="sekme" role="tab" data-panel="analiz" aria-selected="false" id="sekme-analiz">Tanıma Analizi</button>
+    </div>
+
+    <div class="panel" id="panel-genel" role="tabpanel">
+      <div class="panel-genel">
+        <div id="d-genel"></div>
+        <div>
+          <div class="biliyor">
+            <p class="ust-baslik">Biliyor muydun?</p>
+            <p id="d-ilginc"></p>
+          </div>
+          <div class="kart konum">
+            <span class="ikon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 21s-7-6.5-7-12a7 7 0 0114 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg></span>
+            <div><b id="d-konum-yer"></b><span id="d-konum-koor"></span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel gizli" id="panel-tarihce" role="tabpanel">
+      <div class="zaman" id="d-tarihce"></div>
+    </div>
+
+    <div class="panel gizli" id="panel-mimari" role="tabpanel">
+      <p class="mimari-giris" id="d-mimari"></p>
+      <div class="ozellikler" id="d-ozellikler"></div>
+    </div>
+
+    <div class="panel gizli" id="panel-analiz" role="tabpanel">
+      <div class="analiz">
+        <div class="kart">
+          <div class="yontem-ust">
+            <div><p class="ust-baslik" style="margin-bottom:4px">Derin öğrenme</p><h3>MobileNetV2</h3></div>
+            <span class="rozet" id="a-dl-rozet"></span>
+          </div>
+          <div id="a-dl-cubuklar" style="display:flex;flex-direction:column;gap:14px"></div>
+          <span class="sure" id="a-dl-sure"></span>
+        </div>
+        <div class="kart">
+          <div class="yontem-ust">
+            <div><p class="ust-baslik" style="margin-bottom:4px">Klasik yöntem</p><h3>ORB + RANSAC</h3></div>
+            <span class="rozet" id="a-orb-rozet"></span>
+          </div>
+          <div>
+            <div class="cubuk-ust" style="margin-bottom:8px"><span id="a-orb-baslik"></span><b id="a-orb-skor"></b></div>
+            <div class="metre"><div class="metre-dolu" id="a-orb-dolu"></div><div class="metre-esik" id="a-orb-esik"></div></div>
+            <div class="metre-etiket"><span>0</span><span id="a-orb-esik-yazi"></span></div>
+          </div>
+          <p style="margin:0;font-size:15px;color:var(--ikincil)" id="a-orb-aday"></p>
+          <div class="eslesme" id="a-orb-gorsel-kap"><img id="a-orb-gorsel" alt="ORB ile bulunan anahtar nokta eşleşmeleri"></div>
+          <span class="sure" id="a-orb-sure"></span>
+        </div>
+        <div class="kart" style="grid-column:1/-1">
+          <div class="yontem-ust">
+            <div><p class="ust-baslik" style="margin-bottom:4px">Açık küme kontrolü</p><h3>Fotoğrafta anıt var mı?</h3></div>
+            <span class="rozet" id="a-ak-rozet"></span>
+          </div>
+          <div>
+            <div class="cubuk-ust" style="margin-bottom:8px"><span>En yakın anıt merkezine kosinüs benzerliği</span><b id="a-ak-deger"></b></div>
+            <div class="metre"><div class="metre-dolu" id="a-ak-dolu"></div><div class="metre-esik" id="a-ak-esik"></div></div>
+            <div class="metre-etiket"><span>0</span><span id="a-ak-esik-yazi"></span><span>1</span></div>
+          </div>
+          <p style="margin:0;font-size:15px;color:var(--ikincil)">MobileNetV2 her fotoğrafı 8 anıttan birine atamak zorundadır. Bu yüzden fotoğrafın özellik vektörü, her anıtın eğitim fotoğraflarından hesaplanan ortalama vektörle karşılaştırılır. Benzerlik eşiğin altındaysa fotoğrafta tanınan bir anıt olmadığı kabul edilir. Eşik, test setindeki anıt fotoğrafları ile anıt içermeyen fotoğrafların benzerlik dağılımlarına bakılarak seçilmiştir.</p>
+        </div>
+        <div class="aciklama">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0E5A61" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="flex-shrink:0;margin-top:2px"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.5"/></svg>
+          <p><b>Neden iki yöntem farklı sonuç verebilir?</b> ORB, fotoğraftaki köşe ve doku noktalarını eğitim fotoğraflarıyla tek tek eşleştirir; aynı açıdan çekilmiş benzer fotoğraflarda çok güçlüdür, ancak ölçek, açı ve ışık değiştiğinde zorlanır. MobileNetV2 ise milyonlarca görüntüden öğrendiği genel görsel özellikleri kullandığı için farklı koşullarda çekilmiş fotoğrafları da tanıyabilir. Test setimizde ORB %41, MobileNetV2 %88 doğruluk elde etti.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="alt">
+  <div class="kap">
+    <span>Anıt Rehberi · Görüntü İşleme dersi projesi</span>
+    <span>ORB + RANSAC ve MobileNetV2 transfer öğrenme</span>
+  </div>
+</footer>
+
+<div class="yukleniyor gizli" id="yukleniyor" role="status" aria-live="polite">
+  <div class="halka" aria-hidden="true"></div>
+  <h2>Anıt tanınıyor</h2>
+  <ul class="yuk-adimlar" id="yuk-adimlar">
+    <li><i></i>Görüntü hazırlanıyor</li>
+    <li><i></i>MobileNetV2 tahmin yapıyor</li>
+    <li><i></i>ORB anahtar noktaları eşleştiriliyor</li>
+  </ul>
+</div>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const durum = { siniflar: [], anitlar: {}, gorsel: null, sonuc: null, akis: null, gosterilen: null };
+
+async function baslat() {
+  try {
+    const yanit = await fetch("/api/anitlar");
+    const veri = await yanit.json();
+    durum.siniflar = veri.siniflar;
+    durum.anitlar = veri.anitlar;
+    izgaraCiz();
+  } catch (e) {
+    bildir("Sunucuya bağlanılamadı. sunucu.py çalışıyor mu?");
+  }
+}
+
+function izgaraCiz() {
+  const izgara = $("anit-izgara");
+  izgara.innerHTML = "";
+  durum.siniflar.forEach((s) => {
+    const a = durum.anitlar[s];
+    const kart = document.createElement("button");
+    kart.type = "button";
+    kart.className = "anit-kart";
+    kart.innerHTML = `<div class="foto"><img loading="lazy" src="/api/foto/${s}" alt="${a.ad}"></div>
+      <div class="yazi"><b>${a.ad}</b><span>${a.sehir} · ${a.donem}</span></div>`;
+    kart.addEventListener("click", () => kesifAc(s));
+    izgara.appendChild(kart);
+  });
+}
+
+function sayfaGoster(ad) {
+  $("sayfa-giris").classList.toggle("gizli", ad !== "giris");
+  $("sayfa-sonuc").classList.toggle("gizli", ad !== "sonuc");
+  $("adim1").className = "adim " + (ad === "giris" ? "aktif" : "bitti");
+  $("adim2").className = "adim " + (ad === "sonuc" ? "aktif" : "");
+  window.scrollTo({ top: 0 });
+  sesiDurdur();
+}
+
+function modSec(mod) {
+  $("mod-yukle").setAttribute("aria-selected", mod === "yukle");
+  $("mod-kamera").setAttribute("aria-selected", mod === "kamera");
+  if (durum.gorsel) return;
+  $("birak").classList.toggle("gizli", mod !== "yukle");
+  if (mod === "kamera") kameraAc(); else kameraKapat();
+}
+
+async function kameraAc() {
+  $("kamera-hata").classList.add("gizli");
+  try {
+    durum.akis = await navigator.mediaDevices.getUserMedia({ video: { width: { ideal: 1280 }, facingMode: "environment" } });
+    $("video").srcObject = durum.akis;
+    $("kamera-alan").classList.remove("gizli");
+  } catch (e) {
+    $("kamera-alan").classList.add("gizli");
+    $("kamera-hata").classList.remove("gizli");
+  }
+}
+
+function kameraKapat() {
+  if (durum.akis) durum.akis.getTracks().forEach((t) => t.stop());
+  durum.akis = null;
+  $("kamera-alan").classList.add("gizli");
+  $("kamera-hata").classList.add("gizli");
+}
+
+function kareCek() {
+  const v = $("video");
+  const c = document.createElement("canvas");
+  c.width = v.videoWidth; c.height = v.videoHeight;
+  c.getContext("2d").drawImage(v, 0, 0);
+  kameraKapat();
+  gorselAyarla(c.toDataURL("image/jpeg", 0.92));
+}
+
+function dosyaOku(dosya) {
+  if (!dosya || !dosya.type.startsWith("image/")) { bildir("Lütfen bir görüntü dosyası seç."); return; }
+  const okuyucu = new FileReader();
+  okuyucu.onload = () => kucult(okuyucu.result).then(gorselAyarla);
+  okuyucu.readAsDataURL(dosya);
+}
+
+function kucult(dataUrl, maks = 1280) {
+  return new Promise((coz) => {
+    const img = new Image();
+    img.onload = () => {
+      const oran = Math.min(1, maks / img.width);
+      const c = document.createElement("canvas");
+      c.width = Math.round(img.width * oran); c.height = Math.round(img.height * oran);
+      c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+      coz(c.toDataURL("image/jpeg", 0.92));
+    };
+    img.src = dataUrl;
+  });
+}
+
+function gorselAyarla(dataUrl) {
+  durum.gorsel = dataUrl;
+  $("onizleme-img").src = dataUrl;
+  $("onizleme").classList.remove("gizli");
+  $("birak").classList.add("gizli");
+  $("tani").disabled = false;
+}
+
+function gorselKaldir() {
+  durum.gorsel = null;
+  $("dosya").value = "";
+  $("onizleme").classList.add("gizli");
+  $("tani").disabled = true;
+  modSec($("mod-kamera").getAttribute("aria-selected") === "true" ? "kamera" : "yukle");
+}
+
+async function taniBaslat() {
+  if (!durum.gorsel) return;
+  const adimlar = [...$("yuk-adimlar").children];
+  adimlar.forEach((li) => (li.className = ""));
+  $("yukleniyor").classList.remove("gizli");
+  let i = 0;
+  adimlar[0].className = "aktif";
+  const zamanlayici = setInterval(() => {
+    if (i < adimlar.length - 1) { adimlar[i].className = "bitti"; i++; adimlar[i].className = "aktif"; }
+  }, 700);
+
+  try {
+    const yanit = await fetch("/api/tani", {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ goruntu: durum.gorsel }),
+    });
+    if (!yanit.ok) throw new Error((await yanit.json()).detail || "Hata");
+    durum.sonuc = await yanit.json();
+    if (durum.sonuc.sonuc.anit_var) detayGoster(durum.sonuc.sonuc.sinif, "tanima");
+    else anitYokGoster();
+    analizCiz();
+    sayfaGoster("sonuc");
+  } catch (e) {
+    bildir("Tanıma sırasında bir sorun oluştu: " + e.message);
+  } finally {
+    clearInterval(zamanlayici);
+    $("yukleniyor").classList.add("gizli");
+  }
+}
+
+function kesifAc(sinif) {
+  durum.sonuc = null;
+  detayGoster(sinif, "kesif");
+  sayfaGoster("sonuc");
+}
+
+function sekmeleriAyarla(yok, kesif) {
+  document.querySelectorAll(".sekme").forEach((b) => {
+    const analiz = b.dataset.panel === "analiz";
+    b.classList.toggle("gizli", analiz ? kesif : yok);
+  });
+}
+
+function anitYokGoster() {
+  const s = durum.sonuc.sonuc;
+  $("d-normal").classList.add("gizli");
+  $("d-yok").classList.remove("gizli");
+  $("d-foto").src = durum.gorsel;
+  $("d-foto").alt = "Yüklenen fotoğraf";
+  $("d-foto-not").textContent = "Senin fotoğrafın";
+  $("d-yok-metin").textContent =
+    `Fotoğrafın, tanıyabildiğim 8 anıtın hiçbirine yeterince benzemiyor (benzerlik ${s.benzerlik.toFixed(2)}, eşik ${s.benzerlik_esigi.toFixed(2)}). Yanlış bir anıt göstermek yerine bunu söylemeyi tercih ediyorum.`;
+  sekmeleriAyarla(true, false);
+  sekmeSec("analiz");
+  sesiDurdur();
+}
+
+function detayGoster(sinif, mod) {
+  const a = durum.anitlar[sinif];
+  durum.gosterilen = sinif;
+  const s = durum.sonuc;
+  $("d-yok").classList.add("gizli");
+  $("d-normal").classList.remove("gizli");
+  sekmeleriAyarla(false, mod === "kesif");
+
+  if (mod === "kesif") {
+    $("d-foto").src = `/api/foto/${sinif}`;
+    $("d-foto-not").textContent = "Arşiv fotoğrafı";
+  } else {
+    $("d-foto").src = durum.gorsel;
+    $("d-foto-not").textContent = "Senin fotoğrafın";
+  }
+  $("d-foto").alt = a.ad;
+
+  const rozet = $("d-rozet");
+  if (mod === "kesif") {
+    rozet.className = "rozet rozet-notr"; rozet.textContent = "Keşif modu";
+  } else if (s.sonuc.emin) {
+    rozet.className = "rozet rozet-iyi";
+    rozet.innerHTML = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Tanındı · %${Math.round(s.sonuc.guven * 100)} güven`;
+  } else {
+    rozet.className = "rozet rozet-uyari";
+    rozet.textContent = `Emin değil · %${Math.round(s.sonuc.guven * 100)} güven`;
+  }
+
+  const kutu = $("d-emin-degil");
+  if (mod !== "kesif" && !s.sonuc.emin) {
+    kutu.classList.remove("gizli");
+    $("d-emin-metin").textContent = "Model bu fotoğraftan tam emin olamadı. Fotoğraftaki anıt aşağıdakilerden biri olabilir:";
+    const sec = $("d-secenekler");
+    sec.innerHTML = "";
+    s.olasiliklar.forEach((o) => {
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "secenek";
+      b.setAttribute("aria-pressed", o.sinif === sinif);
+      b.innerHTML = `${o.ad} <small>%${Math.round(o.oran * 100)}</small>`;
+      b.addEventListener("click", () => detayGoster(o.sinif, "tanima"));
+      sec.appendChild(b);
+    });
+  } else {
+    kutu.classList.add("gizli");
+  }
+
+  $("d-yer").textContent = `${a.yer} · ${a.donem}`;
+  $("d-ad").textContent = a.ad;
+  $("d-ozet").textContent = a.ozet;
+  $("d-olgular").innerHTML = a.bilgiler.map((b) => `<div class="olgu"><span>${b.etiket}</span><b>${b.deger}</b></div>`).join("");
+  $("d-harita").href = `https://www.google.com/maps/search/?api=1&query=${a.koordinat[0]},${a.koordinat[1]}`;
+
+  $("d-genel").innerHTML = a.genel.map((p) => `<p>${p}</p>`).join("");
+  $("d-ilginc").textContent = a.ilginc;
+  $("d-konum-yer").textContent = a.yer;
+  $("d-konum-koor").textContent = `${a.koordinat[0].toFixed(4)}° K, ${a.koordinat[1].toFixed(4)}° D`;
+  $("d-tarihce").innerHTML = a.tarihce.map((t) =>
+    `<div class="zaman-oge"><div class="yil">${t.yil}</div><h3>${t.baslik}</h3><p>${t.metin}</p></div>`).join("");
+  $("d-mimari").textContent = a.mimari.metin;
+  $("d-ozellikler").innerHTML = a.mimari.ozellikler.map((o, i) =>
+    `<div class="kart ozellik"><div class="no">${String(i + 1).padStart(2, "0")}</div><div><h3>${o.baslik}</h3><p>${o.metin}</p></div></div>`).join("");
+
+  sekmeSec("genel");
+  sesiDurdur();
+}
+
+function analizCiz() {
+  const s = durum.sonuc;
+  const dlRozet = $("a-dl-rozet");
+  const dlIyi = s.sonuc.anit_var && s.sonuc.emin;
+  dlRozet.className = "rozet " + (dlIyi ? "rozet-iyi" : "rozet-uyari");
+  dlRozet.textContent = !s.sonuc.anit_var ? "Anıt yok" : (s.sonuc.emin ? s.olasiliklar[0].ad : "Emin değil");
+
+  const akRozet = $("a-ak-rozet");
+  akRozet.className = "rozet " + (s.sonuc.anit_var ? "rozet-iyi" : "rozet-uyari");
+  akRozet.textContent = s.sonuc.anit_var ? "Anıt var" : "Anıt yok";
+  $("a-ak-deger").textContent = s.sonuc.benzerlik.toFixed(3);
+  const akDolu = $("a-ak-dolu");
+  akDolu.className = "metre-dolu" + (s.sonuc.anit_var ? " iyi" : "");
+  akDolu.style.width = "0%";
+  akDolu.dataset.w = (Math.max(0, s.sonuc.benzerlik) * 100).toFixed(1);
+  $("a-ak-esik").style.left = (s.sonuc.benzerlik_esigi * 100).toFixed(1) + "%";
+  $("a-ak-esik-yazi").textContent = `Eşik: ${s.sonuc.benzerlik_esigi.toFixed(2)}`;
+  $("a-dl-cubuklar").innerHTML = s.olasiliklar.map((o, i) => `
+    <div class="cubuk ${i === 0 ? "ilk" : ""}">
+      <div class="cubuk-ust"><span>${o.ad}</span><span>%${(o.oran * 100).toFixed(1)}</span></div>
+      <div class="cubuk-iz"><div class="cubuk-dolu" style="width:0%" data-w="${(o.oran * 100).toFixed(1)}"></div></div>
+    </div>`).join("");
+  $("a-dl-sure").textContent = `Süre: ${s.sure.derin_ms} ms · en olası 3 anıt`;
+
+  const o = s.orb;
+  const orbRozet = $("a-orb-rozet");
+  orbRozet.className = "rozet " + (o.tanindi ? "rozet-iyi" : "rozet-uyari");
+  orbRozet.textContent = o.tanindi ? o.ad : "Tanınamadı";
+  $("a-orb-baslik").textContent = "Eşleşme skoru (RANSAC inlier)";
+  $("a-orb-skor").textContent = o.skor;
+  const olcek = Math.max(o.esik * 3, o.skor);
+  const dolu = $("a-orb-dolu");
+  dolu.className = "metre-dolu" + (o.tanindi ? " iyi" : "");
+  dolu.style.width = "0%";
+  dolu.dataset.w = Math.min(100, (o.skor / olcek) * 100).toFixed(1);
+  $("a-orb-esik").style.left = ((o.esik / olcek) * 100).toFixed(1) + "%";
+  $("a-orb-esik-yazi").textContent = `Güven eşiği: ${o.esik}`;
+  $("a-orb-aday").innerHTML = `En yakın adaylar: <b>${o.ad}</b> (${o.skor}), ${o.ikinci_ad} (${o.ikinci_skor})`;
+  if (o.gorsel) { $("a-orb-gorsel").src = o.gorsel; $("a-orb-gorsel-kap").classList.remove("gizli"); }
+  else { $("a-orb-gorsel-kap").classList.add("gizli"); }
+  $("a-orb-sure").textContent = `Süre: ${s.sure.orb_ms} ms · ${o.esik} inlier altı sonuçlar reddedilir`;
+}
+
+function sekmeSec(ad) {
+  document.querySelectorAll(".sekme").forEach((b) => b.setAttribute("aria-selected", b.dataset.panel === ad));
+  ["genel", "tarihce", "mimari", "analiz"].forEach((p) => $("panel-" + p).classList.toggle("gizli", p !== ad));
+  if (ad === "analiz") {
+    requestAnimationFrame(() => document.querySelectorAll("[data-w]").forEach((el) => (el.style.width = el.dataset.w + "%")));
+  }
+}
+
+function sesliOku() {
+  if (!("speechSynthesis" in window)) { bildir("Tarayıcın sesli okumayı desteklemiyor."); return; }
+  if (speechSynthesis.speaking) { sesiDurdur(); return; }
+  const a = durum.anitlar[durum.gosterilen];
+  const metin = [a.ad + ".", a.ozet, ...a.genel].join(" ");
+  const soz = new SpeechSynthesisUtterance(metin);
+  soz.lang = "tr-TR"; soz.rate = 1;
+  const trSes = speechSynthesis.getVoices().find((v) => v.lang.startsWith("tr"));
+  if (trSes) soz.voice = trSes;
+  soz.onend = sesiDurdur;
+  speechSynthesis.speak(soz);
+  $("d-sesli").querySelector("span").textContent = "Durdur";
+}
+function sesiDurdur() {
+  if ("speechSynthesis" in window) speechSynthesis.cancel();
+  $("d-sesli").querySelector("span").textContent = "Sesli dinle";
+}
+
+let bildirimZaman;
+function bildir(metin) {
+  let el = document.querySelector(".bildirim");
+  if (!el) { el = document.createElement("div"); el.className = "bildirim"; el.setAttribute("role", "alert"); document.body.appendChild(el); }
+  el.textContent = metin;
+  clearTimeout(bildirimZaman);
+  bildirimZaman = setTimeout(() => el.remove(), 4500);
+}
+
+$("mod-yukle").addEventListener("click", () => modSec("yukle"));
+$("mod-kamera").addEventListener("click", () => modSec("kamera"));
+$("dosya").addEventListener("change", (e) => dosyaOku(e.target.files[0]));
+$("cek").addEventListener("click", kareCek);
+$("kaldir").addEventListener("click", gorselKaldir);
+$("tani").addEventListener("click", taniBaslat);
+$("geri").addEventListener("click", () => { gorselKaldir(); sayfaGoster("giris"); });
+$("logo").addEventListener("click", () => sayfaGoster("giris"));
+$("d-sesli").addEventListener("click", sesliOku);
+$("d-yok-yeni").addEventListener("click", () => { gorselKaldir(); sayfaGoster("giris"); });
+$("d-yok-analiz").addEventListener("click", () => document.querySelector(".sekmeler").scrollIntoView({ behavior: "smooth" }));
+document.querySelectorAll(".sekme").forEach((b) => b.addEventListener("click", () => sekmeSec(b.dataset.panel)));
+
+const birak = $("birak");
+["dragenter", "dragover"].forEach((ev) => birak.addEventListener(ev, (e) => { e.preventDefault(); birak.classList.add("ustunde"); }));
+["dragleave", "drop"].forEach((ev) => birak.addEventListener(ev, (e) => { e.preventDefault(); birak.classList.remove("ustunde"); }));
+birak.addEventListener("drop", (e) => dosyaOku(e.dataTransfer.files[0]));
+
+baslat();
+</script>
+</body>
+</html>
